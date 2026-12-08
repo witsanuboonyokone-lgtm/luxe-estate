@@ -38,7 +38,9 @@ git push -u origin main
 5. หลังจากนี้ทุกครั้งที่ `git push` เข้า `main` Cloudflare จะ build และ deploy เวอร์ชันใหม่ให้อัตโนมัติ
 6. Supabase → Authentication → URL Configuration → ใส่โดเมน `*.pages.dev` ของคุณใน Site URL / Redirect URLs
 
-หมายเหตุ: ไฟล์ `public/_redirects` ทำให้เปิดลิงก์ตรงเช่น `/properties/xxx` ได้
+หมายเหตุ: ไฟล์ `wrangler.jsonc` (ตั้ง `not_found_handling` เป็น SPA) ทำให้เปิดลิงก์ตรงเช่น `/properties/xxx` ได้ ห้ามสร้าง `public/_redirects` ที่เป็น `/* /index.html 200` เพราะ Cloudflare จะฟ้อง redirect วนซ้ำ
+
+ถ้าโปรเจกต์ถูกสร้างเป็นแบบ Workers (Deploy command เป็น `npx wrangler deploy`) ให้ใช้ค่าตามนี้: Build command `npm run build` และ Deploy command `npx wrangler deploy`
 
 ## 5) ทดสอบหลัง Deploy
 - เข้า Admin → เพิ่มประกาศพร้อมรูป เลือก "เผยแพร่" → เห็นในหน้าแรกและหน้าค้นหา
