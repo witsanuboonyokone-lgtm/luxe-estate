@@ -1,4 +1,4 @@
-# Luxe Estate – Real Estate Marketplace
+# HomePlus – Real Estate Marketplace
 React + Vite + Tailwind + Supabase (DB/Auth/Storage), Deploy บน Cloudflare Pages
 
 ## โครงสร้าง
@@ -47,3 +47,9 @@ git push -u origin main
 - เปิดหน้าเว็บด้วยมือถือและคอมพิวเตอร์
 - ออกจากระบบ แล้วลองเข้า `/admin` ต้องเข้าไม่ได้
 - ปิดการเผยแพร่ ประกาศต้องหายจากหน้าลูกค้า
+
+## ภาพ Hero หน้าแรก
+วางไฟล์ภาพชื่อ `hero.jpg` ไว้ในโฟลเดอร์ `public/` (ภาพบ้านแนวนอน ไม่มีตัวอักษรในภาพ ขนาดประมาณ 1920x800) ถ้าไม่มีไฟล์ จะแสดงพื้นหลังสีฟ้าแทน
+
+## อัปเดตฐานข้อมูล
+รัน `supabase/03_parking.sql` ใน SQL Editor หนึ่งครั้ง (เพิ่มช่อง "ที่จอดรถ")

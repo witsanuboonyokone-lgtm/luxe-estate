@@ -7,7 +7,7 @@ import { useCategories } from '../lib/hooks'
 import { useToast } from '../components/Toast'
 import { Spinner, btn, input } from '../components/UI'
 const EMPTY = { title: '', description: '', listing_type: 'sale', category_id: '', price: '', province: '', district: '', address: '',
-  latitude: '', longitude: '', bedrooms: 0, bathrooms: 0, usable_area: '', land_area: '', amenities: '',
+  latitude: '', longitude: '', bedrooms: 0, bathrooms: 0, parking: 0, usable_area: '', land_area: '', amenities: '',
   agent_name: '', agent_phone: '', agent_line: '', is_published: false, is_featured: false }
 const OK_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 const MAX = 5 * 1024 * 1024
@@ -52,7 +52,7 @@ export default function PropertyForm() {
     setBusy(true)
     const row = { title: f.title.trim(), description: f.description || null, listing_type: f.listing_type, category_id: f.category_id || null,
       price: Number(f.price), province: f.province.trim(), district: f.district || null, address: f.address || null,
-      latitude: num(f.latitude), longitude: num(f.longitude), bedrooms: Number(f.bedrooms) || 0, bathrooms: Number(f.bathrooms) || 0,
+      latitude: num(f.latitude), longitude: num(f.longitude), bedrooms: Number(f.bedrooms) || 0, bathrooms: Number(f.bathrooms) || 0, parking: Number(f.parking) || 0,
       usable_area: num(f.usable_area), land_area: num(f.land_area), amenities: f.amenities.split(',').map((s) => s.trim()).filter(Boolean),
       agent_name: f.agent_name || null, agent_phone: f.agent_phone || null, agent_line: f.agent_line || null,
       is_published: f.is_published, is_featured: f.is_featured }
@@ -88,6 +88,7 @@ export default function PropertyForm() {
       <L t="ลองจิจูด"><input className={input} type="number" step="any" value={f.longitude} onChange={set('longitude')} /></L>
       <L t="ห้องนอน"><input className={input} type="number" min="0" value={f.bedrooms} onChange={set('bedrooms')} /></L>
       <L t="ห้องน้ำ"><input className={input} type="number" min="0" value={f.bathrooms} onChange={set('bathrooms')} /></L>
+      <L t="ที่จอดรถ"><input className={input} type="number" min="0" value={f.parking} onChange={set('parking')} /></L>
       <L t="พื้นที่ใช้สอย (ตร.ม.)"><input className={input} type="number" min="0" step="any" value={f.usable_area} onChange={set('usable_area')} /></L>
       <L t="ขนาดที่ดิน (ตร.ว.)"><input className={input} type="number" min="0" step="any" value={f.land_area} onChange={set('land_area')} /></L>
       <div className="md:col-span-2"><L t="สิ่งอำนวยความสะดวก (คั่นด้วย ,)"><input className={input} value={f.amenities} onChange={set('amenities')} placeholder="สระว่ายน้ำ, ฟิตเนส, ที่จอดรถ" /></L></div>
